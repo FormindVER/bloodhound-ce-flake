@@ -32,9 +32,13 @@
       runtimeInputs = deps;
       text = ''
         export NEO4J_HOME=/opt/neo4j-test
+        if [[ ! -d "/run/postgresql" ]]; then
+          mkdir /run/postgresql
+          chown postgres /run/postgresql
+        fi
 
         if [[ ! -d "/opt/neo4j-test" ]]; then
-	  mkdir -p /opt/neo4j-test/conf
+       	  mkdir -p /opt/neo4j-test/conf
           ${pkgs-neo4j.neo4j}/bin/neo4j-admin set-initial-password bloodhound
           ${pkgs-neo4j.neo4j}/bin/neo4j start
         else
